@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismail Mospah ✎ Product Designer</title>
+  <meta name="description" content="Ismail Mospah — Product Designer with 3+ years of experience. From lo-fi sketch to shipped product. Cairo, Egypt." />
+
+  <!-- Fonts: Zodiak (display serif) + General Sans (body) via Fontshare, Caveat (handwriting) + JetBrains Mono via Google -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700,900&f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/light.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER : sharpening pencils ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__scribble" viewBox="0 0 200 40" fill="none">
+        <path id="scribblePath" d="M4 24 C 30 4, 44 38, 68 20 S 110 6, 130 24 S 172 36, 196 14"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="preloader__meta mono">
+        <span id="preStatus">sharpening pencils…</span>
+        <span id="prePct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ink trail canvas (cursor draws on the page) -->
+  <canvas id="ink" aria-hidden="true"></canvas>
+
+  <!-- 3D pencil-sketch shapes -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__label hand" id="cursorLabel">open ↗</div>
+  </div>
+
+  <!-- fidelity meter : lo-fi → hi-fi as you scroll -->
+  <aside class="fidelity mono" id="fidelity" aria-hidden="true">
+    <span class="fidelity__label">fidelity</span>
+    <span class="fidelity__bar"><i id="fidelityFill"></i></span>
+    <span class="fidelity__stage" id="fidelityStage">lo-fi sketch</span>
+  </aside>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-magnetic>
+      <span class="nav__mark">IM<i>.</i></span>
+      <span class="nav__sub hand">portfolio, v2 ✎</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="work.html" data-magnetic>Projects</a>
+      <a href="#about" data-magnetic>About</a>
+      <a href="#process" data-magnetic>Process</a>
+      <a href="#experience" data-magnetic>Experience</a>
+    </nav>
+    <a class="nav__cta" href="#contact" data-magnetic><span class="dot"></span>Open to work</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO : the sketch ============ -->
+    <section class="hero" id="hero">
+      <p class="hero__hello mono" id="heroHello">Cairo, Egypt — <span id="cairoTime">--:--</span></p>
+
+      <h1 class="hero__name" id="heroName">
+        <span class="hero__line"><span class="hero__word">Ismail</span></span>
+        <span class="hero__line">
+          <span class="hero__word hero__word--circled">
+            Mospah
+            <!-- hand-drawn red circle, draws itself on load -->
+            <svg class="circle-sketch" viewBox="0 0 520 170" fill="none" preserveAspectRatio="none">
+              <path class="circle-sketch__path" d="M258 12 C 90 4, 14 38, 16 84 C 18 134, 130 162, 268 158 C 408 154, 506 124, 502 78 C 498 34, 380 8, 230 16"
+                    stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero__role" id="heroRole">
+        <span class="hl"><span class="hl__bg"></span><span class="hl__txt">Product Designer</span></span>
+        crafting intuitive digital experiences — for 3+ years, from first sketch to shipped product.
+      </p>
+
+      <!-- handwritten margin notes -->
+      <span class="note note--a hand" id="noteA">user-centered,<br/>always ↓</span>
+      <span class="note note--b hand" id="noteB">60K+ users use<br/>his designs →</span>
+      <svg class="arrow arrow--a" viewBox="0 0 80 90" fill="none" aria-hidden="true">
+        <path class="arrow__path" d="M12 8 C 40 22, 56 44, 50 76 M50 76 l-14 -12 M50 76 l16 -8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- draggable sticky notes -->
+      <div class="sticky sticky--a" data-sticky>
+        <span class="hand">hire this guy ✓</span>
+      </div>
+      <div class="sticky sticky--b" data-sticky>
+        <span class="hand">UX research<br/>first, pixels<br/>second</span>
+      </div>
+      <div class="sticky sticky--c" data-sticky>
+        <span class="hand">drag me 👋</span>
+      </div>
+
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="#work" data-magnetic data-cursor="view">See the work <i>↓</i></a>
+        <a class="btn btn--line" href="https://drive.google.com/file/d/14o-E1h_8YXRhNZMmMGqKP4T_2ksjO767/view?usp=drive_link" target="_blank" rel="noopener" data-magnetic>Résumé / CV</a>
+      </div>
+
+      <p class="hero__hint mono" id="heroHint">scroll to refine the sketch ↓</p>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <span>UX Research <em class="hand">→ ask why</em> Product Design <em class="hand">→ solve it</em> UI Design <em class="hand">→ make it sing</em> Prototyping <em class="hand">→ test it</em> Design Systems <em class="hand">→ scale it</em>&nbsp;</span>
+        <span>UX Research <em class="hand">→ ask why</em> Product Design <em class="hand">→ solve it</em> UI Design <em class="hand">→ make it sing</em> Prototyping <em class="hand">→ test it</em> Design Systems <em class="hand">→ scale it</em>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT : the wireframe ============ -->
+    <section class="about section" id="about">
+      <p class="section__tag mono">02 · about <span class="hand section__fid">fidelity: wireframe</span></p>
+
+      <p class="about__statement" id="aboutStatement">
+        I turn messy ideas into <span class="hl hl--inline"><span class="hl__bg"></span><span class="hl__txt">products people love to use</span></span> —
+        researching with real users, prototyping fast, and shipping with teams
+        where <span class="hl hl--inline hl--red"><span class="hl__bg"></span><span class="hl__txt">user needs meet business goals.</span></span>
+      </p>
+
+      <ul class="about__stats">
+        <li>
+          <svg class="stat__ring" viewBox="0 0 120 120" fill="none"><ellipse class="stat__ring-path" cx="60" cy="60" rx="52" ry="46" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="stat__num"><span class="count" data-count="3">0</span>+</span>
+          <span class="stat__label mono">years experience</span>
+        </li>
+        <li>
+          <svg class="stat__ring" viewBox="0 0 120 120" fill="none"><ellipse class="stat__ring-path" cx="60" cy="60" rx="52" ry="46" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="stat__num"><span class="count" data-count="60">0</span>K+</span>
+          <span class="stat__label mono">users impacted</span>
+        </li>
+        <li>
+          <svg class="stat__ring" viewBox="0 0 120 120" fill="none"><ellipse class="stat__ring-path" cx="60" cy="60" rx="52" ry="46" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="stat__num"><span class="count" data-count="12">0</span></span>
+          <span class="stat__label mono">shipped projects</span>
+        </li>
+        <li>
+          <svg class="stat__ring" viewBox="0 0 120 120" fill="none"><ellipse class="stat__ring-path" cx="60" cy="60" rx="52" ry="46" stroke="currentColor" stroke-width="3"/></svg>
+          <span class="stat__num"><span class="count" data-count="6">0</span></span>
+          <span class="stat__label mono">product teams</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ WORK : the mockups ============ -->
+    <section class="work section" id="work">
+      <p class="section__tag mono">03 · selected work <span class="hand section__fid">fidelity: mockup</span></p>
+      <h2 class="section__title">Case<br/>studies <span class="hand section__note">a few favourites →</span></h2>
+
+      <div class="work__grid">
+
+        <a class="card" href="project.html?id=homzmart-web" data-cursor="view">
+          <span class="card__tape"></span>
+          <div class="card__shot card__shot--a">
+            <img src="img/homzmart-web.jpg" alt="Homzmart web case study — UX research & solutions" loading="lazy" />
+          </div>
+          <div class="card__body">
+            <span class="mono card__idx">/01</span>
+            <h3>Homzmart Web</h3>
+            <p>UX research &amp; solutions for a furniture e-commerce — fixing funnel friction from browse to checkout.</p>
+            <div class="card__tags mono"><span>UX Research</span><span>E-commerce</span></div>
+          </div>
+          <span class="card__note hand">funnel +<br/>checkout flow ↗</span>
+        </a>
+
+        <a class="card card--mid" href="project.html?id=breadfast" data-cursor="view">
+          <span class="card__tape"></span>
+          <div class="card__shot card__shot--b">
+            <img src="img/breadfast.jpg" alt="Breadfast case study — bundles & subscriptions" loading="lazy" />
+          </div>
+          <div class="card__body">
+            <span class="mono card__idx">/02</span>
+            <h3>Breadfast</h3>
+            <p>Bundles &amp; subscription features for a daily-essentials super-app — turning baskets into habits.</p>
+            <div class="card__tags mono"><span>Product Design</span><span>Mobile</span></div>
+          </div>
+          <span class="card__note hand">recurring<br/>revenue ✓</span>
+        </a>
+
+        <a class="card" href="project.html?id=guapa-landing" data-cursor="view">
+          <span class="card__tape"></span>
+          <div class="card__shot card__shot--c">
+            <img src="img/guapa-landing.jpg" alt="Guapa landing page redesign for the Saudi market" loading="lazy" />
+          </div>
+          <div class="card__body">
+            <span class="mono card__idx">/03</span>
+            <h3>Guapa Landing</h3>
+            <p>Full redesign of a beauty-tech landing page for the Saudi market — clarity, trust, conversion.</p>
+            <div class="card__tags mono"><span>UI Design</span><span>KSA</span></div>
+          </div>
+          <span class="card__note hand">conversion<br/>lift 📈</span>
+        </a>
+      </div>
+
+      <!-- link to the full projects wall -->
+      <a class="work-all" href="work.html" data-cursor="view">
+        <span class="work-all__strip" aria-hidden="true">
+          <img src="img/guapa-dashboard.jpg" alt="" loading="lazy"/>
+          <img src="img/homzmart-app.jpg" alt="" loading="lazy"/>
+          <img src="img/tuba.png" alt="" loading="lazy"/>
+          <img src="img/urbnlanes.jpg" alt="" loading="lazy"/>
+          <img src="img/sweet-cake.jpg" alt="" loading="lazy"/>
+        </span>
+        <span class="work-all__text">
+          <strong>See all 12 projects</strong>
+          <em class="hand">the whole notebook, pinned to one wall →</em>
+        </span>
+        <span class="work-all__arrow">↗</span>
+      </a>
+    </section>
+
+    <!-- ============ PROCESS : the double diamond draws itself ============ -->
+    <section class="process section" id="process">
+      <p class="section__tag mono">04 · process <span class="hand section__fid">fidelity: prototype</span></p>
+      <h2 class="section__title">How ideas<br/>become products</h2>
+
+      <div class="diamond-wrap">
+        <svg class="diamond" id="diamond" viewBox="0 0 900 240" fill="none" preserveAspectRatio="xMidYMid meet">
+          <path class="diamond__path" d="M20 120 L 230 24 L 440 120 L 230 216 Z M 440 120 L 650 24 L 860 120 L 650 216 Z"
+                stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle class="diamond__dot" cx="20" cy="120" r="7"/>
+          <circle class="diamond__dot" cx="440" cy="120" r="7"/>
+          <circle class="diamond__dot" cx="860" cy="120" r="7"/>
+          <text class="diamond__txt" x="230" y="125">Discover</text>
+          <text class="diamond__txt" x="650" y="125">Deliver</text>
+          <text class="diamond__cap hand-svg" x="230" y="252">diverge → converge</text>
+          <text class="diamond__cap hand-svg" x="650" y="252">diverge → converge</text>
+        </svg>
+      </div>
+
+      <ol class="steps">
+        <li class="step"><span class="mono">01</span><h3>Discover</h3><p>User interviews, analytics deep-dives, heuristic audits. Map the problem before touching pixels.</p></li>
+        <li class="step"><span class="mono">02</span><h3>Define</h3><p>Personas, journey maps, information architecture — a sharp, testable problem statement.</p></li>
+        <li class="step"><span class="mono">03</span><h3>Ideate</h3><p>Wireframes, crazy-8s, workshops. Quantity first, then ruthless convergence.</p></li>
+        <li class="step"><span class="mono">04</span><h3>Prototype</h3><p>Hi-fi UI, interactive prototypes and design systems devs actually enjoy using.</p></li>
+        <li class="step"><span class="mono">05</span><h3>Validate</h3><p>Usability tests, A/B experiments, post-launch metrics. Ship, measure, iterate.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ EXPERIENCE : the notebook ledger ============ -->
+    <section class="exp section" id="experience">
+      <p class="section__tag mono">05 · experience <span class="hand section__fid">fidelity: beta</span></p>
+      <h2 class="section__title">Where I've<br/>shipped</h2>
+
+      <ul class="exp__list">
+        <li><span class="exp__date mono">Feb 2025 — now</span><div><h3>Guapa</h3><p>Beauty-tech apps redesigned for 35K–60K users across KSA.</p></div><span class="exp__role mono">Product Designer</span></li>
+        <li><span class="exp__date mono">Feb — Nov 2025</span><div><h3>Tuba</h3><p>Medical insurance platform — claims flows &amp; provider experience.</p></div><span class="exp__role mono">Product Designer</span></li>
+        <li><span class="exp__date mono">Jul 2024 — Jan 2025</span><div><h3>Estate Master</h3><p>Real-estate app — search, listings &amp; lead funnels.</p></div><span class="exp__role mono">Product Designer</span></li>
+        <li><span class="exp__date mono">Dec 2023 — Apr 2024</span><div><h3>Easy Orders</h3><p>SaaS e-commerce — merchant tooling &amp; storefronts.</p></div><span class="exp__role mono">Product Designer</span></li>
+        <li><span class="exp__date mono">Sep 2023 — Jun 2024</span><div><h3>Desh &amp; Dez</h3><p>Social platform — feeds, profiles &amp; engagement loops.</p></div><span class="exp__role mono">Product Designer</span></li>
+        <li><span class="exp__date mono">Sep — Dec 2023</span><div><h3>Halal Mazarana</h3><p>Marketplace for meat &amp; fresh products — ordering experience.</p></div><span class="exp__role mono">Product Designer</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT : shipped. hi-fi. ============ -->
+    <section class="contact section" id="contact">
+      <div class="contact__panel">
+        <p class="contact__tag mono">06 · contact <span class="hand section__fid section__fid--light">fidelity: shipped ✓</span></p>
+        <p class="contact__kicker hand">this is the hi-fi part :)</p>
+        <a class="contact__big" href="mailto:ismailmospah@icloud.com" data-cursor="view">
+          Let's make<br/><span>something real</span>
+        </a>
+        <div class="contact__links">
+          <a href="mailto:ismailmospah@icloud.com" data-magnetic><span class="mono">email</span>ismailmospah@icloud.com</a>
+          <a href="https://api.whatsapp.com/send/?phone=201093723960" target="_blank" rel="noopener" data-magnetic><span class="mono">whatsapp</span>+20 109 372 3960</a>
+          <a href="https://www.linkedin.com/in/ismail-mospah" target="_blank" rel="noopener" data-magnetic><span class="mono">linkedin</span>/ismail-mospah</a>
+          <a href="https://www.instagram.com/ismail_mospah/" target="_blank" rel="noopener" data-magnetic><span class="mono">instagram</span>@ismail_mospah</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">©2026 Ismail Mospah — sketched, tested &amp; shipped</span>
+    <span class="hand">made with GSAP, Three.js &amp; a red pen ✎</span>
+    <span class="footer__right">
+      <a class="mono" href="dark.html" data-magnetic>dark concept ◐</a>
+      <a class="mono" href="#top" data-magnetic>top ↑</a>
+    </span>
+  </footer>
+
+  <noscript><style>.preloader,.cursor,#ink,#gl,.fidelity{display:none}</style></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <script src="js/sketch-scene.js"></script>
+  <script src="js/light.js"></script>
+  <script src="js/nav-menu.js"></script>
+  <script src="js/doodle.js"></script>
+</body>
+</html>

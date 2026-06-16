@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+  <title>MospahOS — Ismail Mospah, Product Designer</title>
+  <meta name="description" content="MospahOS — an interactive operating-system portfolio by Ismail Mospah, Product Designer. Cairo, Egypt." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/os.css" />
+</head>
+<body>
+
+  <!-- ============ BOOT SCREEN ============ -->
+  <div class="boot" id="boot">
+    <div class="boot__logo">
+      <span class="boot__mark">IM</span>
+      <span class="boot__os">MospahOS</span>
+    </div>
+    <div class="boot__bar"><i id="bootFill"></i></div>
+    <p class="boot__status mono" id="bootStatus">starting up…</p>
+    <p class="boot__hint mono">a product designer's operating system</p>
+  </div>
+
+  <!-- ============ WALLPAPER (Three.js aurora) ============ -->
+  <canvas id="wallpaper"></canvas>
+  <div class="wallpaper__fallback" aria-hidden="true"></div>
+
+  <!-- ============ MENU BAR ============ -->
+  <div class="menubar" id="menubar">
+    <div class="menubar__left">
+      <span class="menubar__apple">●</span>
+      <strong class="menubar__brand">Ismail Mospah</strong>
+      <button class="menubar__item" data-open="work">Work</button>
+      <button class="menubar__item" data-open="about">About</button>
+      <button class="menubar__item" data-open="experience">Experience</button>
+      <button class="menubar__item" data-open="contact">Contact</button>
+    </div>
+    <div class="menubar__right mono">
+      <span class="menubar__stat" title="users impacted">◐ 60K+ users</span>
+      <span class="menubar__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 16" width="22" height="14"><rect x="1" y="3" width="19" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="5" width="13" height="6" rx="1" fill="currentColor"/><rect x="21" y="6" width="2" height="4" rx="1" fill="currentColor"/></svg>
+      </span>
+      <span class="menubar__icon" aria-hidden="true">
+        <svg viewBox="0 0 22 16" width="18" height="13"><path d="M11 3 C6 3 2.5 5 1 7 l10 8 10-8 C19.5 5 16 3 11 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="12" r="1.6" fill="currentColor"/></svg>
+      </span>
+      <span id="osDate">—</span>
+      <span class="menubar__clock" id="osClock">--:--</span>
+    </div>
+  </div>
+
+  <!-- ============ DESKTOP ============ -->
+  <main class="desktop" id="desktop">
+
+    <!-- desktop "drive" + sticky welcome -->
+    <button class="desk-icon" data-open="work" style="top:90px;left:30px">
+      <span class="desk-icon__glyph">🗂️</span>
+      <span class="desk-icon__label">Selected Work</span>
+    </button>
+    <button class="desk-icon" data-open="cv" style="top:90px;left:140px">
+      <span class="desk-icon__glyph">📄</span>
+      <span class="desk-icon__label">Résumé.pdf</span>
+    </button>
+
+    <div class="desk-note" id="deskNote">
+      <p class="hand">welcome 👋</p>
+      <p>double-click anything. drag the windows. it's a real OS — built by a designer.</p>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- WINDOW : ABOUT -->
+    <!-- ======================================================= -->
+    <section class="window" id="win-about" data-app="about" style="--w:560px; top:120px; left:120px;">
+      <header class="window__bar">
+        <div class="traffic"><i class="t-close"></i><i class="t-min"></i><i class="t-zoom"></i></div>
+        <span class="window__title">about — ismail.txt</span>
+        <span class="window__spacer"></span>
+      </header>
+      <div class="window__body">
+        <div class="about-card">
+          <div class="about-card__avatar">IM</div>
+          <div>
+            <h1 class="about-card__name">Ismail Mospah</h1>
+            <p class="about-card__role mono">Product Designer · Cairo, Egypt</p>
+            <span class="badge"><span class="badge__dot"></span>Available for hire</span>
+          </div>
+        </div>
+        <p class="about-card__bio">
+          A Product Designer with <b>3+ years</b> of experience, crafting intuitive
+          digital experiences and turning ideas into products people love to use.
+          I work where user needs meet business goals — researching, prototyping,
+          testing and shipping alongside teams and stakeholders.
+        </p>
+        <div class="about-card__stats">
+          <div><span class="count" data-count="3">0</span><i>+ yrs</i><em class="mono">experience</em></div>
+          <div><span class="count" data-count="60">0</span><i>K+</i><em class="mono">users</em></div>
+          <div><span class="count" data-count="12">0</span><i></i><em class="mono">projects</em></div>
+          <div><span class="count" data-count="6">0</span><i></i><em class="mono">teams</em></div>
+        </div>
+        <div class="about-card__skills mono">
+          <span>UX Research</span><span>Product Design</span><span>UI Design</span><span>UX Design</span><span>Prototyping</span><span>Design Systems</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- WINDOW : WORK (Finder) -->
+    <!-- ======================================================= -->
+    <section class="window window--lg" id="win-work" data-app="work" style="--w:820px; top:150px; left:330px;">
+      <header class="window__bar">
+        <div class="traffic"><i class="t-close"></i><i class="t-min"></i><i class="t-zoom"></i></div>
+        <span class="window__title">Finder — Selected Work</span>
+        <span class="window__spacer"></span>
+      </header>
+      <div class="finder">
+        <aside class="finder__side mono">
+          <p class="finder__head">Favorites</p>
+          <button class="finder__tab is-active" data-filter="all">◫ All Projects</button>
+          <button class="finder__tab" data-filter="case">★ Case Studies</button>
+          <button class="finder__tab" data-filter="web">⬚ Landing Pages</button>
+          <button class="finder__tab" data-filter="app">▤ Apps</button>
+          <p class="finder__head">Locations</p>
+          <span class="finder__loc">☁ Behance</span>
+          <span class="finder__loc">☁ Framer</span>
+        </aside>
+        <div class="finder__main" id="finderGrid">
+          <!-- featured + archive, populated as file tiles -->
+          <a class="file" data-cat="case" href="https://ismailmospah.framer.website/new-projects/homamart-web-case-study-(-ux-research-soloutions-)" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/homzmart-web.jpg" alt="Homzmart Web" loading="lazy"/></span>
+            <span class="file__name">Homzmart Web</span>
+            <span class="file__meta mono">UX Research</span>
+          </a>
+          <a class="file" data-cat="case" href="https://ismailmospah.framer.website/new-projects/breadfast-case-study" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/breadfast.jpg" alt="Breadfast" loading="lazy"/></span>
+            <span class="file__name">Breadfast</span>
+            <span class="file__meta mono">Subscriptions</span>
+          </a>
+          <a class="file" data-cat="web" href="https://ismailmospah.framer.website/new-projects/guapa-landing-page" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/guapa-landing.jpg" alt="Guapa Landing" loading="lazy"/></span>
+            <span class="file__name">Guapa Landing</span>
+            <span class="file__meta mono">UI · KSA</span>
+          </a>
+          <a class="file" data-cat="app" href="https://ismailmospah.framer.website/new-projects/guapa-provider-dashboard" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/guapa-dashboard.jpg" alt="Guapa Provider Dashboard" loading="lazy"/></span>
+            <span class="file__name">Guapa Dashboard</span>
+            <span class="file__meta mono">SaaS</span>
+          </a>
+          <a class="file" data-cat="app" href="https://ismailmospah.framer.website/new-projects/homzmart-app-case-study" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/homzmart-app.jpg" alt="Homzmart App" loading="lazy"/></span>
+            <span class="file__name">Homzmart App</span>
+            <span class="file__meta mono">Mobile</span>
+          </a>
+          <a class="file" data-cat="web" href="https://ismailmospah.framer.website/new-projects/tuba-landing-page" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/tuba.png" alt="Tuba Landing" loading="lazy"/></span>
+            <span class="file__name">Tuba Landing</span>
+            <span class="file__meta mono">Insurance</span>
+          </a>
+          <a class="file" data-cat="app" href="https://ismailmospah.framer.website/new-projects/urbnlanes-app" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/urbnlanes.jpg" alt="Urbnlanes App" loading="lazy"/></span>
+            <span class="file__name">Urbnlanes App</span>
+            <span class="file__meta mono">Real Estate</span>
+          </a>
+          <a class="file" data-cat="case" href="https://ismailmospah.framer.website/new-projects/sweet-cake-product-case-study" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/sweet-cake.jpg" alt="Sweet Cake" loading="lazy"/></span>
+            <span class="file__name">Sweet Cake</span>
+            <span class="file__meta mono">Case Study</span>
+          </a>
+          <a class="file" data-cat="case" href="https://ismailmospah.framer.website/new-projects/prince-el-lamma-product" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/prince-el-lamma.png" alt="Prince EL-Lamma" loading="lazy"/></span>
+            <span class="file__name">Prince EL-Lamma</span>
+            <span class="file__meta mono">Product</span>
+          </a>
+          <a class="file" data-cat="web" href="https://ismailmospah.framer.website/new-projects/hom-landing-page" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/hom.jpg" alt="HOM Landing" loading="lazy"/></span>
+            <span class="file__name">HOM Landing</span>
+            <span class="file__meta mono">Web</span>
+          </a>
+          <a class="file" data-cat="web" href="https://ismailmospah.framer.website/new-projects/wesal-landing-page" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/wesal.jpg" alt="Wesal Landing" loading="lazy"/></span>
+            <span class="file__name">Wesal Landing</span>
+            <span class="file__meta mono">Web</span>
+          </a>
+          <a class="file" data-cat="web" href="https://ismailmospah.framer.website/new-projects/madina-landing-page" target="_blank" rel="noopener">
+            <span class="file__thumb"><img src="img/madina.jpg" alt="Madina Landing" loading="lazy"/></span>
+            <span class="file__name">Madina Landing</span>
+            <span class="file__meta mono">Web</span>
+          </a>
+        </div>
+      </div>
+      <footer class="finder__status mono"><span id="finderCount">12 items</span> · double-click to open in a new tab</footer>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- WINDOW : EXPERIENCE (Terminal) -->
+    <!-- ======================================================= -->
+    <section class="window" id="win-experience" data-app="experience" style="--w:640px; top:200px; left:200px;">
+      <header class="window__bar window__bar--dark">
+        <div class="traffic"><i class="t-close"></i><i class="t-min"></i><i class="t-zoom"></i></div>
+        <span class="window__title">ismail@cairo — career.log</span>
+        <span class="window__spacer"></span>
+      </header>
+      <div class="term" id="term">
+        <p class="term__line"><span class="term__prompt">➜</span> <span class="term__cmd">cat career.log --reverse</span></p>
+        <ul class="term__list">
+          <li><b>Guapa</b> <em>Product Designer</em> <i class="mono">Feb 2025 — now</i><p>Redesigned beauty-tech apps for 35K–60K users across KSA.</p></li>
+          <li><b>Tuba</b> <em>Product Designer</em> <i class="mono">Feb — Nov 2025</i><p>Medical insurance platform — claims flows &amp; provider experience.</p></li>
+          <li><b>Estate Master</b> <em>Product Designer</em> <i class="mono">Jul 2024 — Jan 2025</i><p>Real-estate app — search, listings &amp; lead funnels.</p></li>
+          <li><b>Easy Orders</b> <em>Product Designer</em> <i class="mono">Dec 2023 — Apr 2024</i><p>SaaS e-commerce — merchant tooling &amp; storefronts.</p></li>
+          <li><b>Desh &amp; Dez</b> <em>Product Designer</em> <i class="mono">Sep 2023 — Jun 2024</i><p>Social platform — feeds, profiles &amp; engagement loops.</p></li>
+          <li><b>Halal Mazarana</b> <em>Product Designer</em> <i class="mono">Sep — Dec 2023</i><p>Marketplace for meat &amp; fresh products — ordering experience.</p></li>
+        </ul>
+        <p class="term__line"><span class="term__prompt">➜</span> <span class="term__caret">▋</span></p>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- WINDOW : CONTACT (Mail) -->
+    <!-- ======================================================= -->
+    <section class="window" id="win-contact" data-app="contact" style="--w:520px; top:240px; left:420px;">
+      <header class="window__bar">
+        <div class="traffic"><i class="t-close"></i><i class="t-min"></i><i class="t-zoom"></i></div>
+        <span class="window__title">New Message — let's talk</span>
+        <span class="window__spacer"></span>
+      </header>
+      <div class="mail">
+        <div class="mail__row"><span class="mono">To</span><strong>Ismail Mospah</strong></div>
+        <div class="mail__row"><span class="mono">Re</span><strong>A product that needs designing ✦</strong></div>
+        <p class="mail__lead">Have a product, a redesign, or a research problem? Pick a channel —</p>
+        <div class="mail__links">
+          <a href="mailto:ismailmospah@icloud.com"><span class="mail__ico">✉</span><span><b>Email</b><em>ismailmospah@icloud.com</em></span></a>
+          <a href="https://api.whatsapp.com/send/?phone=201093723960" target="_blank" rel="noopener"><span class="mail__ico">💬</span><span><b>WhatsApp</b><em>+20 109 372 3960</em></span></a>
+          <a href="https://www.linkedin.com/in/ismail-mospah" target="_blank" rel="noopener"><span class="mail__ico">in</span><span><b>LinkedIn</b><em>/ismail-mospah</em></span></a>
+          <a href="https://www.instagram.com/ismail_mospah/" target="_blank" rel="noopener"><span class="mail__ico">◎</span><span><b>Instagram</b><em>@ismail_mospah</em></span></a>
+        </div>
+        <a class="mail__send" href="mailto:ismailmospah@icloud.com">Send message ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DOCK ============ -->
+  <nav class="dock" id="dock" aria-label="Dock">
+    <button class="dock__app" data-open="about" data-tip="About"><span class="dock__ico dock__ico--about">IM</span><i class="dock__dot"></i></button>
+    <button class="dock__app" data-open="work" data-tip="Selected Work"><span class="dock__ico dock__ico--work">🗂️</span><i class="dock__dot"></i></button>
+    <button class="dock__app" data-open="experience" data-tip="Experience"><span class="dock__ico dock__ico--term">⌘</span><i class="dock__dot"></i></button>
+    <button class="dock__app" data-open="contact" data-tip="Contact"><span class="dock__ico dock__ico--mail">✉</span><i class="dock__dot"></i></button>
+    <span class="dock__sep"></span>
+    <a class="dock__app" href="https://drive.google.com/file/d/14o-E1h_8YXRhNZMmMGqKP4T_2ksjO767/view?usp=drive_link" target="_blank" rel="noopener" data-tip="Résumé / CV"><span class="dock__ico dock__ico--cv">📄</span></a>
+    <a class="dock__app" href="index.html" data-tip="Sketchbook concept"><span class="dock__ico dock__ico--alt">✎</span></a>
+    <a class="dock__app" href="dark.html" data-tip="Figma-canvas concept"><span class="dock__ico dock__ico--dark">◐</span></a>
+  </nav>
+
+  <!-- tooltip -->
+  <div class="tip mono" id="tip"></div>
+
+  <noscript><style>.boot{display:none}.window{position:static!important;transform:none!important;opacity:1!important;margin:80px auto;max-width:90vw}.dock,.tip,#wallpaper{display:none}</style></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/os-wallpaper.js"></script>
+  <script src="js/os.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismail Mospah — Product Designer ✦ NEBULA</title>
+  <meta name="description" content="Ismail Mospah, Product Designer. An immersive WebGL experience — 3+ years crafting user-centered products. Cairo, Egypt." />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/nebula.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="pre" id="pre">
+    <div class="pre__inner">
+      <span class="pre__count" id="preCount">0</span>
+      <span class="pre__label mono" id="preLabel">forming particles</span>
+    </div>
+    <div class="pre__bar"><i id="preFill"></i></div>
+  </div>
+
+  <!-- ============ WEBGL PARTICLE FIELD ============ -->
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <!-- liquid distortion filter for project images -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <filter id="liquid">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="7" result="noise">
+        <animate attributeName="baseFrequency" dur="22s" values="0.012 0.012;0.02 0.016;0.012 0.012" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" id="liquidMap" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cur" id="cur" aria-hidden="true"><span class="cur__txt mono" id="curTxt">drag</span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-mag>IM<i>✦</i></a>
+    <nav class="nav__links mono">
+      <a href="#work" data-mag>Work</a>
+      <a href="#about" data-mag>About</a>
+      <a href="#contact" data-mag>Contact</a>
+    </nav>
+    <a class="nav__cta mono" href="#contact" data-mag><span class="nav__pulse"></span>Available</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <p class="hero__kicker mono" data-rise>Product Designer — Cairo, Egypt</p>
+      <!-- DOM name: shown as fallback; hidden once particles take over -->
+      <h1 class="hero__name" id="heroName">ISMAIL<br/>MOSPAH</h1>
+      <p class="hero__sub" data-rise>
+        I craft intuitive digital experiences &amp; design user-centered
+        products people love — for <em>3+ years</em>, shipped to <em>60K+ users</em>.
+      </p>
+      <div class="hero__cta" data-rise>
+        <a class="btn" href="#work" data-cursor="explore">Explore work</a>
+        <span class="hero__hint mono">move your cursor through the field ✦</span>
+      </div>
+      <span class="hero__scroll mono" id="heroScroll">scroll<br/>↓</span>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <p class="sec-tag mono"><span>01</span> / about</p>
+      <p class="about__lead" data-words>
+        A product designer obsessed with the space where user needs meet business
+        goals — researching with real people, prototyping fast, and shipping with
+        teams. I turn messy ideas into products that feel inevitable.
+      </p>
+      <div class="about__meta">
+        <div class="about__stat"><span class="count" data-count="3">0</span><i>+</i><em class="mono">years</em></div>
+        <div class="about__stat"><span class="count" data-count="60">0</span><i>K+</i><em class="mono">users</em></div>
+        <div class="about__stat"><span class="count" data-count="12">0</span><i></i><em class="mono">projects</em></div>
+        <div class="about__stat"><span class="count" data-count="6">0</span><i></i><em class="mono">teams</em></div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <p class="sec-tag mono"><span>02</span> / selected work</p>
+        <h2 class="work__title" data-rise>Things I<br/>shipped ✦</h2>
+      </div>
+
+      <div class="works">
+        <a class="proj" href="https://ismailmospah.framer.website/new-projects/homamart-web-case-study-(-ux-research-soloutions-)" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">01</span>
+          <div class="proj__media"><img src="img/homzmart-web.jpg" alt="Homzmart Web case study" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Homzmart Web</h3>
+            <span class="proj__tag mono">UX Research · E-commerce</span>
+          </div>
+        </a>
+
+        <a class="proj proj--tall" href="https://ismailmospah.framer.website/new-projects/breadfast-case-study" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">02</span>
+          <div class="proj__media"><img src="img/breadfast.jpg" alt="Breadfast case study" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Breadfast</h3>
+            <span class="proj__tag mono">Product · Subscriptions</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://ismailmospah.framer.website/new-projects/guapa-landing-page" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">03</span>
+          <div class="proj__media"><img src="img/guapa-landing.jpg" alt="Guapa landing page" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Guapa Landing</h3>
+            <span class="proj__tag mono">UI Design · KSA</span>
+          </div>
+        </a>
+
+        <a class="proj proj--tall" href="https://ismailmospah.framer.website/new-projects/guapa-provider-dashboard" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">04</span>
+          <div class="proj__media"><img src="img/guapa-dashboard.jpg" alt="Guapa provider dashboard" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Guapa Dashboard</h3>
+            <span class="proj__tag mono">SaaS · Dashboard</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://ismailmospah.framer.website/new-projects/homzmart-app-case-study" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">05</span>
+          <div class="proj__media"><img src="img/homzmart-app.jpg" alt="Homzmart app case study" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Homzmart App</h3>
+            <span class="proj__tag mono">Mobile · E-commerce</span>
+          </div>
+        </a>
+
+        <a class="proj" href="https://ismailmospah.framer.website/new-projects/urbnlanes-app" target="_blank" rel="noopener" data-cursor="open" data-tilt>
+          <span class="proj__num mono">06</span>
+          <div class="proj__media"><img src="img/urbnlanes.jpg" alt="Urbnlanes app" loading="lazy"/></div>
+          <div class="proj__foot">
+            <h3>Urbnlanes App</h3>
+            <span class="proj__tag mono">Mobile · Real Estate</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- archive -->
+      <div class="arch">
+        <p class="arch__head mono">+ full archive</p>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/tuba-landing-page" target="_blank" rel="noopener" data-cursor="open"><span class="mono">07</span><strong>Tuba Landing Page</strong><em class="mono">Insurance</em></a>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/sweet-cake-product-case-study" target="_blank" rel="noopener" data-cursor="open"><span class="mono">08</span><strong>Sweet Cake Product</strong><em class="mono">Case Study</em></a>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/prince-el-lamma-product" target="_blank" rel="noopener" data-cursor="open"><span class="mono">09</span><strong>Prince EL-Lamma</strong><em class="mono">Product</em></a>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/hom-landing-page" target="_blank" rel="noopener" data-cursor="open"><span class="mono">10</span><strong>HOM Landing Page</strong><em class="mono">Web</em></a>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/wesal-landing-page" target="_blank" rel="noopener" data-cursor="open"><span class="mono">11</span><strong>Wesal Landing Page</strong><em class="mono">Web</em></a>
+        <a class="arch__row" href="https://ismailmospah.framer.website/new-projects/madina-landing-page" target="_blank" rel="noopener" data-cursor="open"><span class="mono">12</span><strong>Madina Landing Page</strong><em class="mono">Web</em></a>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="exp" id="experience">
+      <p class="sec-tag mono"><span>03</span> / trajectory</p>
+      <ul class="exp__list">
+        <li data-rise><span class="exp__co">Guapa</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Feb 2025 — now</span></li>
+        <li data-rise><span class="exp__co">Tuba</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Feb — Nov 2025</span></li>
+        <li data-rise><span class="exp__co">Estate Master</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Jul 2024 — Jan 2025</span></li>
+        <li data-rise><span class="exp__co">Easy Orders</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Dec 2023 — Apr 2024</span></li>
+        <li data-rise><span class="exp__co">Desh &amp; Dez</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Sep 2023 — Jun 2024</span></li>
+        <li data-rise><span class="exp__co">Halal Mazarana</span><span class="exp__role">Product Designer</span><span class="exp__date mono">Sep — Dec 2023</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <p class="sec-tag mono"><span>04</span> / let's talk</p>
+      <a class="contact__big" href="mailto:ismailmospah@icloud.com" data-cursor="email">
+        <span data-rise>LET'S BUILD</span>
+        <span data-rise>SOMETHING</span>
+        <span data-rise class="contact__big--out">UNFORGETTABLE</span>
+      </a>
+      <div class="contact__links mono">
+        <a href="mailto:ismailmospah@icloud.com" data-mag>Email ↗</a>
+        <a href="https://api.whatsapp.com/send/?phone=201093723960" target="_blank" rel="noopener" data-mag>WhatsApp ↗</a>
+        <a href="https://www.linkedin.com/in/ismail-mospah" target="_blank" rel="noopener" data-mag>LinkedIn ↗</a>
+        <a href="https://www.instagram.com/ismail_mospah/" target="_blank" rel="noopener" data-mag>Instagram ↗</a>
+        <a href="https://drive.google.com/file/d/14o-E1h_8YXRhNZMmMGqKP4T_2ksjO767/view?usp=drive_link" target="_blank" rel="noopener" data-mag>Résumé ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>©2026 Ismail Mospah</span>
+    <span class="foot__mid">an immersive experiment — WebGL + GSAP</span>
+    <span class="foot__switch">
+      <a href="index.html" data-mag>✎ sketchbook</a>
+      <a href="os.html" data-mag>⌘ os</a>
+      <a href="dark.html" data-mag>◐ canvas</a>
+    </span>
+  </footer>
+
+  <noscript><style>.pre,.cur,#field{display:none}.hero__name{opacity:1}</style></noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/nebula-particles.js"></script>
+  <script src="js/nebula.js"></script>
+</body>
+</html>

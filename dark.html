@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismail Mospah® — Product Designer</title>
+  <meta name="description" content="Ismail Mospah — Product Designer with 3+ years of experience crafting intuitive digital experiences and user-centered products. Cairo, Egypt." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-canvas="idle">
+
+  <!-- ============ PRELOADER : "opening the .fig file" ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <p class="preloader__file mono">Ismail_Mospah_Portfolio.fig</p>
+      <div class="preloader__bar"><span class="preloader__fill" id="preloaderFill"></span></div>
+      <div class="preloader__meta mono">
+        <span id="preloaderStatus">loading canvas…</span>
+        <span id="preloaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR : canvas inspector ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__label mono" id="cursorLabel">view</div>
+    <div class="cursor__coords mono" id="cursorCoords">x:0 · y:0</div>
+  </div>
+
+  <!-- ============ THREE.JS BACKGROUND ============ -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" data-magnetic>
+      <span class="nav__mark mono">IM<sup>®</sup></span>
+      <span class="nav__name">Ismail Mospah</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work" data-magnetic><span class="mono nav__idx">01</span> Work</a>
+      <a href="#about" data-magnetic><span class="mono nav__idx">02</span> About</a>
+      <a href="#process" data-magnetic><span class="mono nav__idx">03</span> Process</a>
+      <a href="#experience" data-magnetic><span class="mono nav__idx">04</span> Experience</a>
+    </nav>
+    <a class="nav__cta mono" href="#contact" data-magnetic>
+      <span class="dot" aria-hidden="true"></span> Available for hire
+    </a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ FRAME 01 — HERO ============ -->
+    <section class="hero frame" id="hero">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 01 — Hero</p>
+
+      <!-- drifting "multiplayer" cursors -->
+      <div class="mp-cursor mp-cursor--a" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l16 7.5-7 2-3 6.5L4 2z"/></svg>
+        <span class="mono">Recruiter</span>
+      </div>
+      <div class="mp-cursor mp-cursor--b" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l16 7.5-7 2-3 6.5L4 2z"/></svg>
+        <span class="mono">Product Manager</span>
+      </div>
+      <div class="mp-cursor mp-cursor--c" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l16 7.5-7 2-3 6.5L4 2z"/></svg>
+        <span class="mono">you 👀</span>
+      </div>
+
+      <div class="hero__center">
+        <p class="hero__role mono" id="heroRole">Product Designer — UX Research / UI / UX</p>
+
+        <!-- name wrapped in an animated Figma-style selection box -->
+        <div class="selection" id="heroSelection">
+          <span class="selection__handle tl"></span><span class="selection__handle tr"></span>
+          <span class="selection__handle bl"></span><span class="selection__handle br"></span>
+          <span class="selection__dims mono" id="heroDims">0 × 0</span>
+          <h1 class="hero__name" id="heroName">
+            <span class="hero__line">ISMAIL</span>
+            <span class="hero__line hero__line--accent">MOSPAH</span>
+          </h1>
+        </div>
+
+        <p class="hero__sub" id="heroSub">
+          Crafting intuitive digital experiences &amp; designing
+          user-centered products people love to use — for
+          <em>3+ years</em>, from Cairo to 60K+ users.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--fill" href="#work" data-magnetic data-cursor="view">
+            View selected work <span class="btn__arrow">↗</span>
+          </a>
+          <a class="btn btn--ghost mono" href="https://drive.google.com/file/d/14o-E1h_8YXRhNZMmMGqKP4T_2ksjO767/view?usp=drive_link" target="_blank" rel="noopener" data-magnetic>
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__footer mono">
+        <span>Cairo, Egypt — <span id="cairoTime">--:--</span></span>
+        <span class="hero__scroll" id="scrollHint">scroll to inspect <span class="hero__scroll-line"></span></span>
+        <span>©2026 — v3.0</span>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <span>UX Research <i>✦</i> Product Design <i>✦</i> UI Design <i>✦</i> UX Design <i>✦</i> Prototyping <i>✦</i> Design Systems <i>✦</i> Usability Testing <i>✦</i>&nbsp;</span>
+        <span>UX Research <i>✦</i> Product Design <i>✦</i> UI Design <i>✦</i> UX Design <i>✦</i> Prototyping <i>✦</i> Design Systems <i>✦</i> Usability Testing <i>✦</i>&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ FRAME 02 — ABOUT ============ -->
+    <section class="about frame" id="about">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 02 — About</p>
+
+      <div class="about__grid">
+        <p class="about__statement" id="aboutStatement">
+          I'm a Product Designer passionate about creating meaningful digital
+          experiences and turning ideas into products people love to use.
+          I work where user needs meet business goals — researching,
+          prototyping, testing, and shipping alongside teams and stakeholders.
+        </p>
+
+        <ul class="about__stats">
+          <li>
+            <span class="stat__num"><span class="count" data-count="3">0</span>+</span>
+            <span class="stat__label mono">years of experience</span>
+          </li>
+          <li>
+            <span class="stat__num"><span class="count" data-count="60">0</span>K+</span>
+            <span class="stat__label mono">users impacted</span>
+          </li>
+          <li>
+            <span class="stat__num"><span class="count" data-count="12">0</span></span>
+            <span class="stat__label mono">shipped projects</span>
+          </li>
+          <li>
+            <span class="stat__num"><span class="count" data-count="6">0</span></span>
+            <span class="stat__label mono">product teams</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FRAME 03 — SELECTED WORK ============ -->
+    <section class="work frame" id="work">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 03 — Selected Work</p>
+
+      <h2 class="section-title" data-split>Selected<br/>Case Studies</h2>
+
+      <div class="work__list">
+
+        <!-- 01 Homzmart -->
+        <a class="case" href="https://ismailmospah.framer.website/new-projects/homamart-web-case-study-(-ux-research-soloutions-)" target="_blank" rel="noopener" data-cursor="view" data-tilt>
+          <div class="case__visual case__visual--a">
+            <div class="redline redline--w mono"><span>1280px</span></div>
+            <div class="redline redline--h mono"><span>radius: 24</span></div>
+            <img class="case__img" src="img/homzmart-web.jpg" alt="Homzmart web case study — UX research & solutions" loading="lazy" />
+            <span class="case__chip mono">component / e-commerce</span>
+          </div>
+          <div class="case__info">
+            <span class="case__idx mono">/01</span>
+            <h3 class="case__title">Homzmart Web</h3>
+            <p class="case__desc">UX research &amp; solutions for a furniture e-commerce platform — diagnosing friction in the purchase funnel and redesigning the path to checkout.</p>
+            <div class="case__tags mono"><span>UX Research</span><span>Web</span><span>E-commerce</span></div>
+            <span class="case__cta mono">Open case study ↗</span>
+          </div>
+        </a>
+
+        <!-- 02 Breadfast -->
+        <a class="case case--rev" href="https://ismailmospah.framer.website/new-projects/breadfast-case-study" target="_blank" rel="noopener" data-cursor="view" data-tilt>
+          <div class="case__visual case__visual--b">
+            <div class="redline redline--w mono"><span>375px</span></div>
+            <div class="redline redline--h mono"><span>grid: 4col</span></div>
+            <img class="case__img" src="img/breadfast.jpg" alt="Breadfast case study — bundles & subscriptions" loading="lazy" />
+            <span class="case__chip mono">component / subscriptions</span>
+          </div>
+          <div class="case__info">
+            <span class="case__idx mono">/02</span>
+            <h3 class="case__title">Breadfast</h3>
+            <p class="case__desc">Designing bundles &amp; subscription features for a daily-essentials super-app — turning one-off baskets into recurring habits.</p>
+            <div class="case__tags mono"><span>Product Design</span><span>Mobile</span><span>FMCG</span></div>
+            <span class="case__cta mono">Open case study ↗</span>
+          </div>
+        </a>
+
+        <!-- 03 Guapa -->
+        <a class="case" href="https://ismailmospah.framer.website/new-projects/guapa-landing-page" target="_blank" rel="noopener" data-cursor="view" data-tilt>
+          <div class="case__visual case__visual--c">
+            <div class="redline redline--w mono"><span>1440px</span></div>
+            <div class="redline redline--h mono"><span>type: 64/72</span></div>
+            <img class="case__img" src="img/guapa-landing.jpg" alt="Guapa landing page redesign for the Saudi market" loading="lazy" />
+            <span class="case__chip mono">component / beauty-tech</span>
+          </div>
+          <div class="case__info">
+            <span class="case__idx mono">/03</span>
+            <h3 class="case__title">Guapa Landing Page</h3>
+            <p class="case__desc">Full redesign of a beauty-tech landing experience for the Saudi market — repositioning the brand and lifting clarity, trust and conversion.</p>
+            <div class="case__tags mono"><span>UI Design</span><span>Web</span><span>KSA</span></div>
+            <span class="case__cta mono">Open case study ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- archive index -->
+      <div class="archive">
+        <p class="archive__head mono">More layers in the file — full archive</p>
+        <ul class="archive__list">
+          <li><a href="https://ismailmospah.framer.website/new-projects/guapa-provider-dashboard" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/04</span><strong>Guapa Provider Dashboard</strong><em class="mono">Dashboard · SaaS</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/homzmart-app-case-study" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/05</span><strong>Homzmart App</strong><em class="mono">Mobile · E-commerce</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/tuba-landing-page" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/06</span><strong>Tuba Landing Page</strong><em class="mono">Web · Insurance</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/urbnlanes-app" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/07</span><strong>Urbnlanes App</strong><em class="mono">Mobile · Real Estate</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/sweet-cake-product-case-study" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/08</span><strong>Sweet Cake Product</strong><em class="mono">Product · Case Study</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/prince-el-lamma-product" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/09</span><strong>Prince EL-Lamma</strong><em class="mono">Product Design</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/hom-landing-page" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/10</span><strong>HOM Landing Page</strong><em class="mono">Web</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/wesal-landing-page" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/11</span><strong>Wesal Landing Page</strong><em class="mono">Web</em><i>↗</i></a></li>
+          <li><a href="https://ismailmospah.framer.website/new-projects/madina-landing-page" target="_blank" rel="noopener" data-cursor="view"><span class="mono">/12</span><strong>Madina Landing Page</strong><em class="mono">Web</em><i>↗</i></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FRAME 04 — PROCESS (pinned horizontal) ============ -->
+    <section class="process frame" id="process">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 04 — Process</p>
+      <div class="process__pin" id="processPin">
+        <div class="process__head">
+          <h2 class="section-title">How I<br/>design</h2>
+          <p class="process__hint mono">— double-diamond, no black boxes</p>
+        </div>
+        <div class="process__track" id="processTrack">
+          <article class="step">
+            <span class="step__num mono">01</span>
+            <h3>Discover</h3>
+            <p>Stakeholder interviews, UX research, competitive audits and analytics deep-dives. I map the problem space before touching pixels.</p>
+            <div class="step__tags mono"><span>user interviews</span><span>heuristics</span><span>JTBD</span></div>
+          </article>
+          <article class="step">
+            <span class="step__num mono">02</span>
+            <h3>Define</h3>
+            <p>Personas, journey maps and information architecture. Turning raw research into a sharp, testable problem statement.</p>
+            <div class="step__tags mono"><span>personas</span><span>user flows</span><span>IA</span></div>
+          </article>
+          <article class="step">
+            <span class="step__num mono">03</span>
+            <h3>Ideate</h3>
+            <p>Low-fi wireframes, crazy-8s and rapid concept sketches. Quantity first, then ruthless convergence with the team.</p>
+            <div class="step__tags mono"><span>wireframes</span><span>crazy 8s</span><span>workshops</span></div>
+          </article>
+          <article class="step">
+            <span class="step__num mono">04</span>
+            <h3>Prototype</h3>
+            <p>Hi-fi UI, interactive prototypes and scalable design systems — tokens, components and specs developers actually enjoy.</p>
+            <div class="step__tags mono"><span>hi-fi UI</span><span>design systems</span><span>handoff</span></div>
+          </article>
+          <article class="step">
+            <span class="step__num mono">05</span>
+            <h3>Validate</h3>
+            <p>Usability testing, A/B experiments and post-launch metrics. Ship, measure, iterate — design is never "done".</p>
+            <div class="step__tags mono"><span>usability tests</span><span>A/B</span><span>iterate</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAME 05 — EXPERIENCE ============ -->
+    <section class="exp frame" id="experience">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 05 — Experience</p>
+      <h2 class="section-title" data-split>Where I've<br/>shipped</h2>
+
+      <ul class="exp__list">
+        <li class="exp__row">
+          <span class="exp__date mono">Feb 2025 — Present</span>
+          <div class="exp__main"><h3>Guapa</h3><p>Redesigned beauty-tech apps serving 35K–60K users across KSA.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+        <li class="exp__row">
+          <span class="exp__date mono">Feb — Nov 2025</span>
+          <div class="exp__main"><h3>Tuba</h3><p>Medical insurance platform — claims flows &amp; provider experience.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+        <li class="exp__row">
+          <span class="exp__date mono">Jul 2024 — Jan 2025</span>
+          <div class="exp__main"><h3>Estate Master</h3><p>Real-estate application — search, listings &amp; lead funnels.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+        <li class="exp__row">
+          <span class="exp__date mono">Dec 2023 — Apr 2024</span>
+          <div class="exp__main"><h3>Easy Orders</h3><p>SaaS e-commerce platform — merchant tooling &amp; storefronts.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+        <li class="exp__row">
+          <span class="exp__date mono">Sep 2023 — Jun 2024</span>
+          <div class="exp__main"><h3>Desh &amp; Dez</h3><p>Social media platform — feeds, profiles &amp; engagement loops.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+        <li class="exp__row">
+          <span class="exp__date mono">Sep — Dec 2023</span>
+          <div class="exp__main"><h3>Halal Mazarana</h3><p>Marketplace app for meat &amp; fresh products — ordering experience.</p></div>
+          <span class="exp__role mono">Product Designer</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ FRAME 06 — CONTACT ============ -->
+    <section class="contact frame" id="contact">
+      <p class="frame__tag mono"><span class="frame__hash">#</span> Frame 06 — Contact</p>
+
+      <p class="contact__kicker mono">Have a product that needs designing?</p>
+      <a class="contact__big" href="mailto:ismailmospah@icloud.com" data-cursor="view">
+        <span class="contact__line" data-split>LET'S SHIP</span>
+        <span class="contact__line contact__line--accent" data-split>SOMETHING ✦</span>
+      </a>
+
+      <div class="contact__grid">
+        <a class="contact__item" href="mailto:ismailmospah@icloud.com" data-magnetic>
+          <span class="mono">email</span><strong>ismailmospah@icloud.com</strong>
+        </a>
+        <a class="contact__item" href="https://api.whatsapp.com/send/?phone=201093723960" target="_blank" rel="noopener" data-magnetic>
+          <span class="mono">whatsapp</span><strong>+20 109 372 3960</strong>
+        </a>
+        <a class="contact__item" href="https://www.linkedin.com/in/ismail-mospah" target="_blank" rel="noopener" data-magnetic>
+          <span class="mono">linkedin</span><strong>/ismail-mospah</strong>
+        </a>
+        <a class="contact__item" href="https://www.instagram.com/ismail_mospah/" target="_blank" rel="noopener" data-magnetic>
+          <span class="mono">instagram</span><strong>@ismail_mospah</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">©2026 Ismail Mospah — designed as a living canvas</span>
+    <span class="mono">built with GSAP + Three.js · Cairo <span id="cairoTime2">--:--</span></span>
+    <a class="mono" href="#top" data-magnetic>back to top ↑</a>
+  </footer>
+
+  <noscript><style>.preloader{display:none}.cursor{display:none}</style></noscript>
+
+  <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
